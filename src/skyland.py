@@ -14,8 +14,34 @@ from SecuritySm import get_d_id
 
 token_save_name = 'TOKEN.txt'
 app_code = '4ca99fa6b56cc2ba'
-token_env = os.environ.get('TOKEN')
-tokens = token_env.split('&')
+import os
+import threading
+
+def get_tokens():
+    token_env = os.environ.get('TOKEN')
+    if not token_env:
+        return []
+    # 用 & 分割多账号
+    tokens = [t.strip() for t in token_env.split('&') if t.strip()]
+    return tokens
+
+
+def run_all_tokens(start_func):
+    tokens = get_tokens()
+    if not tokens:
+        print("没有找到TOKEN")
+        return
+
+    print(f"检测到 {len(tokens)} 个账号")
+
+    threads = []
+    for t in tokens:
+        th = threading.Thread(target=start_func, args=(t,))
+        th.start()
+        threads.append(th)
+
+    for th in threads:
+        th.join()
 # 现在想做什么？
 current_type = os.environ.get('SKYLAND_TYPE')
 
