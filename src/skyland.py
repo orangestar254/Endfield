@@ -15,6 +15,7 @@ from SecuritySm import get_d_id
 token_save_name = 'TOKEN.txt'
 app_code = '4ca99fa6b56cc2ba'
 token_env = os.environ.get('TOKEN')
+tokens = token_env.split('&')
 # 现在想做什么？
 current_type = os.environ.get('SKYLAND_TYPE')
 
